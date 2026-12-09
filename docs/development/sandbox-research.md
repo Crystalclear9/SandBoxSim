@@ -1,5 +1,7 @@
 # 在真实沙盒中研究和修改代码
 
+真实源码研究需要 Python、Git 与 .NET SDK。候选编译和语义检查由控制器执行，图形素材转换不是该实验的前置步骤。
+
 `sandbox_research.py` 执行真实 C# 工程的研究循环：给代理源码和开发世界剖析，接收假设与修改，编译、检查语义，启动参考和候选服务，比较完整世界轨迹，再独立验证被选候选。代理不再仅返回一个已经启动的 HTTP 地址，也不局限于独立 Python 算法题。
 
 该循环是实际代码研究基础设施。它不单独证明代理的改进方法越来越强，也不把某次程序加速认定为 RSI；二阶证据仍使用 [代理改进协议](rsi-improver.md)。
@@ -67,3 +69,7 @@ python tools/sandbox_research_report.py runs/evaluation/research-example --outpu
 ---
 
 [文档导航](../README.md) · [真实程序效率](online-efficiency.md) · [代理改进协议](rsi-improver.md) · [项目首页](../../README.md)
+
+---
+
+[文档导航](../README.md) · [自修改与后代实验](rsi-improver.md) · [项目首页](../../README.md)

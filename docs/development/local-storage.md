@@ -1,28 +1,57 @@
 # 本地环境与运行目录
 
-SandBoxSim 的源码、运行资源与正式文档由 Git 管理；开发工具、构建缓存和独立游戏包位于项目本地目录，不进入源码提交。默认安装方式不需要更改系统 SDK 或引擎安装。
+项目分为源码资料、可运行包、离线素材输入和按需开发环境。Git 提交描述源码版本；本机安装的工具和生成的输出不随推送上传。
 
-| 目录 | 项目中的用途 |
+## 按使用方式选择环境
+
+| 使用方式 | 必须保留或准备 | 不要求安装 |
+|---|---|---|
+| Windows 成品游玩 | `Play-3D.cmd` 与完整 `artifacts/game/windows/` | SDK、Godot 编辑器、Blender、Python 虚拟环境 |
+| 内核与 HTTP 开发 | PowerShell 7、.NET 8 SDK；在线工具另用 Python 3.10+ | Godot 与 Blender |
+| 图形开发与重新导出 | .NET 8 SDK、Godot 4.7.2 .NET；Windows 导出还需匹配的 Mono 模板 | Blender，除非重建素材 |
+| 离线素材重建 | 对应原始输入、转换脚本及脚本要求的 Blender/Python 依赖 | 在线服务 |
+| 文档维护 | Git、PowerShell 7 | SDK、Godot、Blender |
+
+Windows 独立包包含 EXE 及相邻的 `data_SandBoxSim.Godot_windows_x86_64/`；两者必须一起保留或移动。它自带游戏运行时与正式资源，不能将数据目录当作重复 DLL 缓存删除。Console 输出仍需要 .NET 8 运行环境。
+
+## 目录职责
+
+| 目录 | 内容与生命周期 |
 |---|---|
-| `.tools/net8/` | .NET 8 SDK 和运行时 |
-| `.tools/godot-4.7.2/` | Godot .NET 编辑器、便携配置及导出模板 |
-| `.tools/blender-4.5.14/` | 可选 Blender，供离线素材转换使用 |
-| `.tools/nuget-packages/` | 项目依赖包缓存 |
-| `.tools/sources/` | 来源网格、原图、许可及转换器需要的输入 |
-| `.tools/godot-state/` | 开发启动器与评测的缓存、运行目录和界面偏好；保留 `interface.cfg`，不要当作一次性采样删除 |
-| `.tools/tmp/` | 构建、素材转换与开发采样使用的工作目录 |
-| `artifacts/game/windows/` | Windows 独立游戏 EXE 与对应数据目录 |
-| `artifacts/Debug/`、`artifacts/Release/` | 控制台与内核构建产物 |
-| `src/SandBoxSim.Godot/.godot/` | 编辑器索引、导入纹理与 C# 缓存 |
-| `runs/saves/` | 项目内可集中保存世界和会话，实际位置由保存时选择 |
-| `runs/` | 用户主动执行的实验输出与评测产物 |
-| `.tools/export-staging/` | 独立包导出和自检期间的暂存位置 |
-| `docs/images/` | 项目说明所引用的正式实机配图 |
+| `src/`、`tools/`、`config/`、`benchmarks/` | 源码、可复用工具、配置与公开协议，提交 Git |
+| `docs/` | 当前说明、正式配图、原始任务书与素材来源，提交 Git |
+| `.tools/sources/`、`.tools/animal-sources/`、`.tools/garment-sources/` | 离线素材输入；不因卸载工具而丢弃唯一来源 |
+| `.tools/net8/`、`.tools/godot-4.7.2/` | 按需安装的 SDK、编辑器与导出模板，可在退出相关进程后卸载 |
+| `.tools/blender-版本/`、`.tools/ci-linux/` | 可选建模工具与平台验证环境，仅对应工作需要时保留 |
+| `.tools/nuget-packages/`、`.tools/nuget-http-cache/` | 构建依赖与下载缓存；删除后下次构建需要重新还原 |
+| `.tools/preferences/` | 卸载便携工具时需要保留的私人配置，不提交 Git |
+| `.tools/godot-state/` | 本机游戏偏好和运行缓存，设置与缓存应分别处理 |
+| `.tools/tmp/<主题>/`、`.tools/export-staging/` | 一次性开发采样、日志与导出暂存 |
+| `artifacts/game/`、`artifacts/Debug/`、`artifacts/Release/` | 独立包与内核/Console 构建输出；保留使用中的完整运行版本 |
+| `bin/`、`obj/`、`.godot/` | 可重新生成的源码构建和导入数据 |
+| `runs/saves/` | 玩家世界和会话存档，不作为开发垃圾处理 |
+| `runs/evaluation/`、`runs/experiments/` | 使用者选择保留的完整研究产物 |
 
-游戏通过 Godot 的 `user://` 保存界面偏好；实际位置由 `OS.GetUserDataDir()` 根据平台解析。Windows 项目启动器使用 `.tools/godot-state/config/Godot/app_userdata/SandBoxSim/`，并可只读加载原用户目录的界面动效设置；Linux 使用项目内 XDG 目录，macOS 沿用平台目录。世界和会话可通过游戏中的保存／载入入口管理，格式与兼容规则见[存档](saving.md)。独立包不依赖 Blender、源码或 `.tools/` 才能运行，具体构建方式见[构建与运行](build.md)。
+## 恢复源码开发环境
 
-`-ReimportTextures` 会通过编辑器插件重建实际 mip 链，避免导入配置与缓存不一致；正式导出也执行该检查。通常运行不进行离线建模，只有重建素材时才使用 `.tools/sources/` 与 Blender。
+从仓库根目录执行：
 
-开发临时截图、脚本和日志按主题放在 `.tools/tmp/`。停止相关进程后，可清理已确认无用的工作目录、导出暂存和失败的临时试跑。保留可复现的实验目录时，把请求、源码身份、结果和产物一起保留。清理前核对绝对路径，排除符号链接与 junction，存档、用户设置、工具链、素材及独立包按上表管理。直接删除受限时，待人工处理的文件可集中到 Git 忽略的 `待删除-*` 目录。
+```powershell
+./tools/install-sdk.ps1
+./tools/setup-godot.ps1
+./tools/godot.ps1 -Mode build
+```
 
-[目录职责](repository-layout.md) · [开发指南](developer-guide.md) · [文档导航](../README.md)
+只开发内核时执行 SDK 安装和 `./tools/build.ps1 -Mode build -Configuration Release -Channel sdk` 即可。Godot 导出模板按 [构建与运行](build.md) 准备；Blender 仅在重建素材时按转换文档要求放在项目内。在线与评测 Python 工具主要使用标准库；个别离线测量脚本另需 Pillow 等依赖，按具体工具说明准备，不要求统一建立虚拟环境。
+
+安装入口不修改系统 SDK、用户 PATH 或共享编辑器。卸载便携编辑器前，可将 `editor_data` 内需要保留的设置文件放到 `.tools/preferences/godot-editor/`；重新安装同版本后再复制回对应便携目录，勿把旧缓存覆盖到新引擎。
+
+## 设置与存档
+
+游戏偏好写入 Godot 的 `user://interface.cfg`，实际位置由平台解析。Windows 项目启动器使用 `.tools/godot-state/config/Godot/app_userdata/SandBoxSim/`，Linux 使用项目内 XDG 目录，macOS 沿用平台用户目录。Windows 可只读回退到原用户目录中的界面设置。世界与会话由保存对话框选择位置，规则见 [存档与确定性](saving.md)。
+
+缓存可以重建，存档和私人设置需要明确保留。研究复现依赖完整请求、源码身份、结果及产物关联；需要继续研究的归档由使用者选择保留。正式配图在 `docs/images/`，运行素材在客户端 `assets/`。
+
+清理时先结束相关进程，验证绝对路径及目录边界，并排除符号链接和 junction。移入回收站便于撤销，但仍占用磁盘空间；永久删除后才释放相应空间。项目外只处理能明确归属本会话的中间产物，保留其他会话、配置和历史。
+
+[目录职责](repository-layout.md) · [构建与运行](build.md) · [文档导航](../README.md)

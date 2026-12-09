@@ -1,5 +1,7 @@
 # 在线控制与效率实验
 
+HTTP 服务需要已构建的 Console 与 .NET 8 运行环境，不需要 Godot。程序效率实验与代理改进实验各自使用独立协议。
+
 SandBoxSim 的在线入口直接驱动确定性模拟内核。世界没有后台时钟，调用者决定每次推进多少 tick、怎样改变环境以及何时观察。它与正常游戏分开启动，不给玩家添加目标或任务。服务不需要 Godot 或图形设备，适合外部模型、优化代理和 CI。
 
 ## 启动与控制
@@ -176,4 +178,4 @@ python tools/test_online_service.py --assembly artifacts/Release/SandBoxSim.Cons
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [代理改进协议](rsi-improver.md) · [项目首页](../../README.md)

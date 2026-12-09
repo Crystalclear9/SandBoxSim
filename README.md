@@ -6,6 +6,8 @@ SandBoxSim 是一款 3D 自由沙盒模拟游戏。玩家可以塑造地形、�
 
 ## 开始游玩
 
+只游玩时保留完整独立包即可；本地 SDK、引擎和建模环境均按需准备。重新开发前可通过下方安装脚本恢复环境，详细依赖见 [本地环境](docs/development/local-storage.md)。
+
 Windows 本机已有完整独立包时，双击 [Play-3D.cmd](Play-3D.cmd)。启动器优先使用 `artifacts/game/windows/`，找不到独立包时尝试从源码启动。独立包由 EXE 和同目录的数据文件组成，通过本机导出生成。
 
 从源码启动需要 **PowerShell 7、.NET 8 SDK、Godot 4.7.2 .NET**。在仓库根目录运行：

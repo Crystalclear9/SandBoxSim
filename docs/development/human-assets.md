@@ -1,5 +1,7 @@
 # 人物模型与素材转换
 
+头脸、手部、身体支撑、衣装和动作来源按各自许可维护；运行资源与离线重建输入分开管理。
+
 当前头脸使用 MakeHuman Community 的 CC0 HM08 拓扑、形体目标和原生 UV 皮肤／头发贴图，已替换此前三套 Blender 头部。前臂和手部仍使用 Julien Kaspar / Blender Studio 的 CC BY 4.0 衍生数据。它们接入同一套居民身份、职业与动作，不增加游玩限制。
 
 成人身体采用 Blender 官方 CC0 写实基础身体的形体转移，躯干、肩臂、前臂支撑及裤装共用来源配方。颈口尺寸、肩关节间距与袖口围度分别拟合，锁骨内端使用来源关节标记。身体参考的下载、复现和许可见下文。
@@ -300,3 +302,7 @@ python -B tools/export_cmu_actions.py --source .tools/sources/mocap --output src
 `balanced-silhouette-v6` 的源形体场由 [resident_shape.py](../../tools/resident_shape.py) 定义，`resident_body.body_points` 在混合参考位移之后统一应用。腰侧、后腰、骨盆后侧及大腿接续与前胸共享一个来源映射；关节辅助点固定，头脸和手掌网格不参与。当前十份支撑的 `shapeRecipe`、配方 SHA-256 和运行时文件哈希一起核对，不能仅更新身体标签或修改其中一份文件。源码重建、全部来源检查与完整客户端自检共同约束当前成品。
 
 `balanced-silhouette-v6` 在原有全身场中以光滑偶坐标连接左右前胸，中线切线随来源测试校验。v29 的十份衍生支撑已共同重建，固定输入哈希与 `shapeRecipe` 同步更新。上胸与袖根的最终圆顺、姿态烘焙末端处理和领口／源颈部接续属于运行时成品流程，见[模型系统](models.md)；不得只读取原始肩面就当作当前显示网格。
+
+---
+
+[文档导航](../README.md) · [运行模型系统](models.md) · [项目首页](../../README.md)

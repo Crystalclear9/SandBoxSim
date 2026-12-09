@@ -1,5 +1,7 @@
 # 项目架构
 
+先按 Core、Console、Godot、Tests 定位状态归属，再沿调用路径阅读。显示动画与观察接口不写入模拟规则。
+
 ## 工程分层
 
 | 工程 | 职责 | 依赖 |
@@ -78,4 +80,4 @@ Core 中 `Foundation` 提供配置、数学、随机数和基础数据；`World`
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [开发入口](developer-guide.md) · [项目首页](../../README.md)

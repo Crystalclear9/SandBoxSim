@@ -66,3 +66,9 @@ hs_err_pid*
 # Local Python evaluation tools
 __pycache__/
 *.pyc
+
+# 可选的项目本地 Python 开发环境与测试缓存
+/.venv/
+/venv/
+/env/
+.pytest_cache/

@@ -1,5 +1,7 @@
 # 目录与文件管理
 
+公共工程、资源与脚本路径同时供运行、CI 和外部调用使用。文件整理以职责和引用为依据，运行输出与正式资料分开保存。
+
 项目按模拟、图形、命令行和测试四个工程分层。文档按使用与开发分组；正式图片、素材和运行输出各有固定位置。
 
 ## 目录职责
@@ -18,15 +20,16 @@
 | `docs/images/` | 当前玩法、界面与模型文档使用的正式实机配图 | 保留并提交 |
 | `docs/archive/` | 原始任务书与素材生成来源 | 保留出处；不代替当前说明 |
 | `.tools/` | 当前项目的 SDK、Godot、可选 Blender、依赖及原始素材缓存 | 忽略提交；临时试版不混入正式资源 |
-| `runs/` | 本机模拟输出、日志、临时截图 | 除 `README.md` 与 `.gitkeep` 外忽略 |
+| `runs/` | 用户主动保留的模拟与实验输出、存档 | 除 `README.md` 与 `.gitkeep` 外忽略 |
 | `runs/archives/` | 用户保留的完整实验归档 | 忽略提交；恢复到原相对路径后检查 |
-| `artifacts/`、`bin/`、`obj/`、`.godot/` | 构建与导入缓存 | 忽略提交 |
+| `artifacts/` | 可运行的独立包、Console 与测试构建输出 | 忽略提交 |
+| `bin/`、`obj/`、`.godot/` | 源码构建与引擎导入缓存 | 忽略提交 |
 
-根目录保留项目入口、解决方案、统一配置、授权、贡献指南与更新记录。SDK、Godot 及开发依赖缓存保留在当前工作目录的 `.tools/`，由 Git 忽略，不提交到远程。Blender 如需下载也放在 `.tools/blender-版本/`。
+根目录保留项目入口、解决方案、统一配置、授权、贡献指南与更新记录。SDK、Godot 及开发依赖按需安装在当前工作目录的 `.tools/`，由 Git 忽略，不提交到远程。Blender 如需下载也放在 `.tools/blender-版本/`。
 
 ## 图形资源
 
-成人体型映射集中在 `NatureModels.BodyFrame.cs`，与 `NatureModels.WristContour.cs` 的小臂体积拟合配合；运行时使用 `assets/models/human/torso-cage.json` 和 `torso-feminine-cage.json`。两种体型不另建一套人物控制器，仍使用相同的动作节点和近远景切换。可复现的观察场景位于 `benchmarks/scenarios/visual-body-frames.json`、`visual-forearm-frames.json`，正式配图保存在 `docs/images/`。
+成人体型映射集中在 `NatureModels.BodyFrame.cs`，与 `NatureModels.WristContour.cs` 的小臂体积拟合配合；运行时躯干支撑使用 `assets/models/human/trunk-masculine-cage.json` 和 `trunk-feminine-cage.json`；胸肩制版另保留 `torso-cage.json` 与 `torso-feminine-cage.json`。两种体型不另建一套人物控制器，仍使用相同的动作节点和近远景切换。可复现的观察场景位于 `benchmarks/scenarios/visual-body-frames.json`、`visual-forearm-frames.json`，正式配图保存在 `docs/images/`。
 
 - `assets/models/environment/`：CC0 环境衍生网格、原始 PBR 贴图、许可与来源清单，普通运行直接读取。
 - `assets/models/human/`：授权头脸、前臂、手部及手部 LOD 衍生数据与署名，普通运行直接读取；原始 `.blend` 和 Blender 工具放在本机维护目录。
@@ -87,4 +90,4 @@ git diff --check
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [本地运行与环境](local-storage.md) · [项目首页](../../README.md)

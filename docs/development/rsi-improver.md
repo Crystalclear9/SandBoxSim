@@ -1,5 +1,7 @@
 # 代理改进能力与程序性能
 
+本协议比较代理的改进方法及后代能力。机器可读能力边界以 benchmarks/interface.json 为准，公开夹具不代表已验证通用 RSI。
+
 项目保留两条独立实验线：`efficiency.py` 测程序在相同结果下是否更快；`rsi_benchmark.py` 测代理修改后是否更会寻找优化、产生下一代，并把这种能力传递下去。程序加速是目标结果，不能单独当作 RSI。自修改代理的研究动机可参见 [DGM](https://arxiv.org/abs/2505.22954)；本项目的二阶、机制撤销协议是自己的操作性定义，不是该论文的复现或通用 RSI 认证。
 
 ## 核心实验
@@ -146,4 +148,4 @@ python tools/observe_benchmark.py --reference reference/SandBoxSim.Console.dll -
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [真实源码研究](sandbox-research.md) · [项目首页](../../README.md)

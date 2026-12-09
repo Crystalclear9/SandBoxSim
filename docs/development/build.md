@@ -1,8 +1,12 @@
 # 构建与运行
 
+源码构建与成品游玩按各自环境运行。工具链不随 Git 提交；本机环境不存在时先恢复安装，再执行构建。
+
 以下命令从仓库根目录运行，使用 PowerShell 7。
 
 ## 构建工程
+
+本机未保留 SDK 或编辑器时，先运行 `./tools/install-sdk.ps1` 和 `./tools/setup-godot.ps1`。仅内核开发只需要 SDK；普通 Windows 成品游玩使用完整独立包。环境与素材输入的区别见 [本地环境说明](local-storage.md)。
 
 ```powershell
 # Core、Console 与测试：.NET 8 SDK
@@ -136,14 +140,13 @@ Windows 的 `godot.ps1`、`export-game.ps1`、`evaluate.py` 和 `Play-3D.cmd` �
 
 中文和符号字体随项目和导出包提供，运行不需要安装系统中文字体。Godot 导入字体资源后，正文、标题、数字和世界标签均使用同一组带许可的文件；字体的系统回退关闭。Linux 原生视觉 CI 只安装软件显示和 Mesa，不额外安装中文字体。`INTERFACE_FONTS_PASS` 表示实际字形、文本排版、等宽数字与资源哈希检查通过，后续错误日志仍会使运行失败。
 
----
-
-[文档导航](../README.md) · [项目首页](../../README.md)
-
-
 肩袖和动作的局部迭代可运行 `./tools/godot.ps1 -Mode test -ResidentMotionOnly`，它在不创建模拟世界和 UI 的情况下检查捕捉重定向与真实空闲接入、来源肩部表面、肩肘朝向、屈肘平面、摆动／扭转分配、姿态表面、法线、袖口、衣料运动，以及进食／饮水／交谈的 60/120 Hz 手肘轨迹，并以 `RESIDENT_MOTION_TEST_PASS` 单独标识范围。默认 `./tools/godot.ps1 -Mode test` 继续执行全部客户端自检；发布包还会执行完整的导出包自检。该开关只接受 `-Mode test`。
 
 人物专项检查还覆盖前臂三十六个区间、腕部五个区间的连续旋转支撑，以及肘／腕端点、截面、暂停和 LOD 恢复；完整客户端检查继续验证实际手柄接触和左右手镜像。`--panel=arm-articulation` 提供同一实现的动态近景，公开评测配置为 `benchmarks/scenarios/visual-arm-articulation.json`。
 
 
 上臂与慢速关节回归使用 `./tools/godot.ps1 -Mode test -UpperArmFlexOnly`，覆盖来源曲面接续、男女三款衣装双臂的小角度腕／肘更新、480 帧旋转参考、肩袖实际三角面、五类游玩动作和暂停。身体来源与颈肩场另由 `-BodyFramesOnly` 检查，腕口与工具接触由 `-HandContinuityOnly` 检查；完整导出包仍运行全部客户端自检。
+
+---
+
+[文档导航](../README.md) · [本地环境职责](local-storage.md) · [项目首页](../../README.md)

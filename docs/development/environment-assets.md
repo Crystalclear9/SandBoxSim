@@ -1,5 +1,7 @@
 # 环境素材与转换
 
+场景资源的运行文件、原始下载和转换工具分别保存。重建材质与网格前核对清单中的来源和哈希。
+
 环境使用 Poly Haven 的 CC0 素材衍生网格及原始 PBR 贴图。来源和许可见 [Poly Haven](https://polyhaven.com/license)；记录保存在 [环境素材清单](../../src/SandBoxSim.Godot/assets/models/environment/manifest.json) 与 [LICENSE.txt](../../src/SandBoxSim.Godot/assets/models/environment/LICENSE.txt)。运行时直接读取仓库中的数据，不访问网络，也不需要 Blender。
 
 树木、蕨类和草丛的双面材质对背面法线只做一次翻转，修复重复翻转相互抵消的问题；透明裁切叶片增加轻微根梢明暗差，木质枝干保持原有表面。原扫描网格、UV 和贴图不变，继续使用分块批次与原有距离裁剪。芦苇花序和莓果属于项目程序几何，具体结构与依据见[美术资源](assets.md)。
@@ -99,3 +101,7 @@ $environmentBlender = './.tools/blender-4.5.14/editor/blender-4.5.14-windows-x64
 原点与几何分开的处理依据见 [Blender 的物体原点说明](https://docs.blender.org/manual/en/latest/scene_layout/object/origin.html)；实例绘制与包围盒职责见 [Godot MultiMesh](https://docs.godotengine.org/en/stable/classes/class_multimesh.html)。运行时修正不引入新素材或外部工具依赖。
 
 河岸碎砾复用项目小石共享网格与底面支撑，沿测量水岸形成尺度渐变斑块；湿润石材按世界高度改变颜色与粗糙度。它们不引入新素材或贴图，28 米裁剪且关闭投影。水岸查询、人物／鹿的饮水朝向与水面反馈见[地形与场景接触](../guides/terrain-and-traces.md)。
+
+---
+
+[文档导航](../README.md) · [美术资源与导入](assets.md) · [项目首页](../../README.md)

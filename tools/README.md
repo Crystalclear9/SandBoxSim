@@ -2,6 +2,10 @@
 
 从仓库根目录运行。PowerShell 脚本使用 PowerShell 7；Python 控制与评测工具使用 Python 3.10+ 标准库；模型导出脚本在 Blender 自带 Python 中执行。子目录位置固定，命令中的 `tools/` 路径与 CI 保持一致。
 
+## 按用途使用
+
+普通游玩只需要完整独立包。内核与 HTTP 使用 SDK/运行时，图形开发另需 Godot .NET，离线素材转换再准备 Blender。Python 控制与评测入口主要使用标准库，无需常驻虚拟环境。具体依赖、配置保留与恢复安装见 [本地环境](../docs/development/local-storage.md)。
+
 ## 安装、运行与构建
 
 | 文件 | 用途 |

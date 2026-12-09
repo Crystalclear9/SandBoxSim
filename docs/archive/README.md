@@ -5,4 +5,6 @@
 - [原始任务书](19-OriginalRequirements.md)：保留设计目标与原始要求；当前功能与操作以现行文档为准。
 - [素材生成来源](asset-generation.md)：保留材质图集和历史插画的生成标识、提示与用途说明；已移除的旧素材标为历史来源。
 
+原始任务书与生成提示保留原文，作为来源资料阅读；当前功能、环境版本与接口边界以现行手册和机器可读协议为准。
+
 当前使用与开发说明见 [SandBoxSim 文档](../README.md)。人物和环境模型的实际来源、许可与转换见 [人物素材](../development/human-assets.md) 和 [环境素材](../development/environment-assets.md)。

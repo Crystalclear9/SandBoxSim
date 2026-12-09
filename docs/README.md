@@ -18,6 +18,9 @@
 
 ## 按用途阅读
 
+推荐顺序是先读安装与玩家手册，再按兴趣选择生态、居民或地形专题。开发者从开发指南进入架构、配置和存档；研究使用者先区分 HTTP 程序效率、图形评测与代理改进协议，再选择场景和后端。
+
+
 | 用途 | 文档入口 |
 |---|---|
 | 安装和游玩 | [安装与启动](guides/getting-started.md) → [玩家指南](guides/player-guide.md) → [观察与界面](guides/gameplay-observation.md) |
@@ -40,7 +43,7 @@
 | 入口 | 所需环境 | 作用 |
 |---|---|---|
 | `Play-3D.cmd` | Windows，已有完整独立游戏包 | 优先启动 `artifacts/game/windows/` 的成品；没有成品时使用源码工具链 |
-| `tools/godot.ps1 -Mode run` | PowerShell 7、.NET 8 SDK、Godot 4.7.2 .NET | 3D 自由沙盒与客户端荒野作用 |
+| `tools/godot.ps1 -Mode run` | PowerShell 7、.NET 8 SDK、Godot 4.7.2 .NET | 3D 自由沙盒与客户端生态日界作用 |
 | `tools/run.ps1` | PowerShell 7、.NET 8 工具链 | 独立内核 TUI、无人干预运行和摘要 |
 | `tools/online.py` | Python、已构建的 .NET 8 Console | 调用者控制的 loopback HTTP 会话 |
 | `tools/evaluate.py` | Python、Godot .NET 客户端 | 图像、界面回放、渲染墙钟采样 |

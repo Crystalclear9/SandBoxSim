@@ -1,5 +1,7 @@
 # 模拟配置
 
+配置属于可复用项目资料。运行日志、工具路径和私人界面偏好分别由输出目录、环境变量与 Godot 用户目录管理。
+
 [sim.default.json](sim.default.json) 是命令行模拟的显式默认参数；字段与代码默认值定义于 [SimConfig.cs](../src/SandBoxSim.Core/Foundation/SimConfig.cs)。
 
 ```powershell

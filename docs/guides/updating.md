@@ -1,5 +1,7 @@
 # 版本更新与兼容
 
+更新源码与更新本机独立游戏包是两个步骤；个人存档和界面设置应在更新前保留。
+
 项目以源码和 Git 提交标识当前版本。更新记录见 [CHANGELOG](../../CHANGELOG.md)；下载或切换分支时确认使用的是你需要的提交和分支。
 
 ## 更新已有项目
@@ -11,6 +13,7 @@ git status --short
 git fetch origin
 git switch main
 git pull --ff-only origin main
+# 本机没有开发环境时，先运行 tools/install-sdk.ps1 和 tools/setup-godot.ps1
 ./tools/godot.ps1 -Mode run
 ```
 
@@ -61,4 +64,4 @@ Godot 项目显示名统一为 SandBoxSim。默认用户目录随项目名改变
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [构建与导出](../development/build.md) · [项目首页](../../README.md)

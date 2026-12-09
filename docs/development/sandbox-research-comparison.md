@@ -1,5 +1,7 @@
 # 真实沙盒中的研究程序对照
 
+执行新的父、子、撤销程序对照需要 Git、.NET SDK 和 Python；读取已有报告仍需保留对应的原始研究归档。
+
 `sandbox_research_compare.py` 在真实 C# 沙盒上比较三个冻结的研究程序：父程序、子程序和撤销改进方法的程序。每组独立提交源码、编译、执行语义检查，再在开发与留出世界中运行完整 episode。这里的组名由操作者指定，工具不会自动把一个源码优化认定为递归自我改进。
 
 ## 执行和比较
@@ -38,3 +40,7 @@ python tools/sandbox_research_compare.py compare --parent runs/evaluation/resear
 ---
 
 [文档导航](../README.md) · [真实源码研究](sandbox-research.md) · [效率与成本](rsi-efficiency.md)
+
+---
+
+[文档导航](../README.md) · [重复对照](sandbox-research-series.md) · [项目首页](../../README.md)

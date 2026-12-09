@@ -1,5 +1,7 @@
 # 真实源码研究的重复对照
 
+重复研究以独立运行块保留失败、成本和退步。各组需要完整源码研究记录，不能只保留胜出结果。
+
 `sandbox_research_series.py` 将[冻结研究程序对照](sandbox-research-comparison.md)重复执行为独立运行块。每块包含父、子、撤销三个完整真实 C# 研究归档，候选仍经过编译、语义检查、开发选择和留出验证。它用于估计研究方法效果的运行波动、检查退步和保留失败成本；不认证代理自修改谱系。
 
 ## 使用
@@ -31,3 +33,7 @@ python -m unittest discover -s tools -p test_sandbox_research_series.py
 ---
 
 [文档导航](../README.md) · [真实源码研究](sandbox-research.md) · [冻结研究对照](sandbox-research-comparison.md)
+
+---
+
+[文档导航](../README.md) · [冻结程序对照](sandbox-research-comparison.md) · [项目首页](../../README.md)

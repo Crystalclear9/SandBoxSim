@@ -1,5 +1,7 @@
 # 连续世界的代理改进实验
 
+连续世界实验在同一课程中部署候选并回放旧能力；部署效率、后代效果和遗忘分别解释。
+
 `sandbox-stream-v1` 把代码优化问题改成连续变化的世界事件流。代理需要写实际 Python 实现，在正确处理更新的前提下降低成本，再修改自己的优化过程。它沿用代理协议 v2 的迁移、冻结、后代分叉和方法撤销，并在后续阶段加入旧能力保留门槛。
 
 ## 三类连续任务
@@ -65,3 +67,7 @@ python tools/rsi_benchmark.py report runs/evaluation/stateful-example --output r
 ---
 
 [文档导航](../README.md) · [代理协议](rsi-improver.md) · [项目首页](../../README.md)
+
+---
+
+[文档导航](../README.md) · [成本与收益分析](rsi-efficiency.md) · [项目首页](../../README.md)

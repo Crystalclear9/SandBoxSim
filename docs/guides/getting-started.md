@@ -1,5 +1,7 @@
 # 安装与启动
 
+已有完整 Windows 独立包可直接游玩；源码开发和重新导出则需要先配置工具链。
+
 ## 环境
 
 Windows 独立导出包可以直接运行 `artifacts/game/windows/SandBoxSim.exe`，或双击仓库根目录的 `Play-3D.cmd`。启动器优先使用本机导出包；完整包包含旁边的 `data_SandBoxSim.Godot_windows_x86_64/`，移动游戏时一起移动。这个包自带所需运行时，游玩不需要安装 SDK、Godot 编辑器或 Blender。源码仓库不包含发行二进制，独立包需要先按 [构建与运行](../development/build.md) 导出。
@@ -57,4 +59,4 @@ Linux/macOS 使用安装脚本输出的引擎路径。环境变量中的路径�
 
 ---
 
-[文档导航](../README.md) · [项目首页](../../README.md)
+[文档导航](../README.md) · [运行包与开发环境](../development/local-storage.md) · [项目首页](../../README.md)

@@ -1,5 +1,7 @@
 # 评测接口与实验运行
 
+渲染评测需要已构建的 Debug 客户端及原生图形设备；仅校验已有产物与重新采样所需的环境不同。
+
 SandBoxSim 同时提供自由沙盒客户端和显式启用的本地评测入口。评测模式固定世界种子、人口、预演天数、模拟步数和表现层时钟，输出机器可读记录；正常游戏没有评测任务、强制目标或分数面板。
 
 当前协议为 `schemaVersion: 1`。能力边界可用 `python tools/evaluate.py describe` 查询，清单见 [interface.json](../../benchmarks/interface.json)。本文描述渲染性能、模型图像识别和界面语义回放；在线逐步控制、HTTP 服务和配对程序效率见 [在线控制与效率实验](online-efficiency.md)；实际代理自修改及三种后端见 [代理改进协议](rsi-improver.md)。实验流程验证不等于通用 RSI 能力已被证明，也不衡量模型美感或真实感。
@@ -152,10 +154,6 @@ Godot 自检包含协议拒绝测试、模型/握持几何和 UI 状态；Python
 
 `state.portrait.thumbnail` 是新增布尔呈现字段：人物手记中的缩略状态为 `true`，独立观察窗为 `false`。缩略图与观察窗复用同一视口，展开不重置已有聚焦、旋转、缩放或灯光；关闭后缩略显示固定面部，保存的工作模式仍在 `state.portrait.framing` 等原字段中；重新展开恢复工作视角。`renderQuality.portrait.thumbnailFraming=face` 仅描述实际缩略构图，非缩略状态为 null。关闭后恢复入口焦点。该字段不增加请求指令或修改 `schemaVersion: 1`，更不代表模型审美、输入命中能力或 RSI 得分。镜头仍由原 `portrait.zoom` 指令的正负方向触发滚轮，普通步长现为比例缩放；请求字段和指令名不变。原 `distance` 记录镜头目标距离。窗口布局、发根和芦苇形体已变，应重新采样视觉与耗时基线。语义回放不能替代真实鼠标／键盘检查。
 
----
-
-[文档导航](../README.md) · [项目首页](../../README.md)
-
 工具及动作元数据增加 `toolGeometry=forged-heads-v2` 与 `handlingMotion=wholebody-motion-v7`；工具近景、动作过渡与人物观察界面改变后，需要重新采样视觉和耗时基线。
 
 搬运网格记录 `cargoGeometry=bound-timber-v2`；两行动作卡与搬运状态切换改变后，应重新采样同场景的视觉和耗时基线。
@@ -304,23 +302,23 @@ Godot 自检包含协议拒绝测试、模型/握持几何和 UI 状态；Python
 
 `continuous-drape-v31` 与 `continuous-drape-v29` 还记录前胸横向拟合、折痕分布、短门襟和缝线表现；来源身体为 v29。横向拟合只在成衣缓存创建时运行，但会影响首次构建成本与显示像素，效率比较应区分缓存构建和稳定回放。`CHEST_PANEL_PASS` 是最终三角面连续性与近远景一致性的回归检查，不计入 RSI 能力得分。
 
-`continuous-drape-v29`／`continuous-drape-v31` 还覆盖女性肩背来源的运行时形体场与中性支撑重建；虽然上游 CC0 参考保持原状，衍生支撑使用 v29 配方，实际中性网格、姿态修正和缓存构建会改变。视觉及效率对照须冻结这些呈现标识和源码，不能仅按原始资产哈希判断输入相同。
+`continuous-drape-v29`／`continuous-drape-v44` 还覆盖女性肩背来源的运行时形体场与中性支撑重建；虽然上游 CC0 参考保持原状，衍生支撑使用 v29 配方，实际中性网格、姿态修正和缓存构建会改变。视觉及效率对照须冻结这些呈现标识和源码，不能仅按原始资产哈希判断输入相同。
 
 `continuous-drape-v31`／`continuous-drape-v29` 还包括圆领开口、薄折边、下摆／背褶与窄缝线；它们改变成衣几何及像素，来源 v29 不能单独标识相同视觉输入。`NECK_COVERAGE_PASS` 属于成品连接回归约束，不作为形体美观、人体分类或 RSI 分数。
 
 `continuous-drape-v29` 还覆盖女性连续颈部的运行时延展，虽然原始头部文件未变，实际头颈顶点及像素会改变。视觉比较不能只按原始文件哈希或面部区域的旧标识判断输入相同。
 
-`continuous-drape-v29`／`continuous-drape-v31` 区分前胸皮肤采样与衣料凸包，并改变实际衣装曲面及上胸分片。`thorax-frames`／`visual-thorax-frames.json` 提供冻结模拟的成年衣装近景正面、三刻面和侧面；它是视觉输入及连接观察，不能把画面变化计为 RSI 能力或程序加速收益。来源检查同时覆盖 `skinRadii`、保留的 `radii` 与下游支持哈希。
+`continuous-drape-v29`／`continuous-drape-v44` 区分前胸皮肤采样与衣料凸包，并改变实际衣装曲面及上胸分片。`thorax-frames`／`visual-thorax-frames.json` 提供冻结模拟的成年衣装近景正面、三刻面和侧面；它是视觉输入及连接观察，不能把画面变化计为 RSI 能力或程序加速收益。来源检查同时覆盖 `skinRadii`、保留的 `radii` 与下游支持哈希。
 
 当前前胸远景含局部共享边细分与邻面补齐，再执行表面转移及索引 LOD 重建；这会改变远景顶点／索引与冷缓存创建成本。比较效率时需冻结源码和成品版本，区分冷构建与稳定回放；本次形体变化本身不代表程序加速。
 
-前胸外侧检查使用 `continuous-drape-v29`／`continuous-drape-v31`。运行时从 v31 来源采样构建局部向内重分配的支撑，来源文件哈希仍与原始身体对应；比较视觉输入必须同时固定形体与衣装标记。`BodyFramesOnly` 是原生几何回归入口，测量最终近远景前侧轮廓及来源间隙，不是 RSI 测试或审美评分。支撑求交只在缓存首次创建时执行；不能据此推断稳定帧率提升。
+前胸外侧检查使用 `continuous-drape-v29`／`continuous-drape-v44`。运行时从 v31 来源采样构建局部向内重分配的支撑，来源文件哈希仍与原始身体对应；比较视觉输入必须同时固定形体与衣装标记。`BodyFramesOnly` 是原生几何回归入口，测量最终近远景前侧轮廓及来源间隙，不是 RSI 测试或审美评分。支撑求交只在缓存首次创建时执行；不能据此推断稳定帧率提升。
 
-`continuous-drape-v29`／`continuous-drape-v31` 还包含腰腹／侧腰的独立修形、连续衣身分片和纵向衣料弯曲参数。即使上游来源资产未变，视觉及效率比较仍须固定这些运行时标记和源码；几何回归不计为 RSI 得分。
+`continuous-drape-v29`／`continuous-drape-v44` 还包含腰腹／侧腰的独立修形、连续衣身分片和纵向衣料弯曲参数。即使上游来源资产未变，视觉及效率比较仍须固定这些运行时标记和源码；几何回归不计为 RSI 得分。
 
-`continuous-drape-v29`／`continuous-drape-v31` 包含连续前胸体积与自适应纵向衣料滤波；它改变运行时支撑和最终显示像素，上游人体来源哈希不能单独标识相同视觉输入。`CHEST_VOLUME_PASS` 测量最终穿衣截面深度差，属于形体回归，不是人体体积积分、审美评分或 RSI 能力指标。
+`continuous-drape-v29`／`continuous-drape-v44` 包含连续前胸体积与自适应纵向衣料滤波；它改变运行时支撑和最终显示像素，上游人体来源哈希不能单独标识相同视觉输入。`CHEST_VOLUME_PASS` 测量最终穿衣截面深度差，属于形体回归，不是人体体积积分、审美评分或 RSI 能力指标。
 
-`continuous-drape-v29`／`continuous-drape-v31` 改变胸廓缓存中的前侧截面圆顺和衣料收束函数。`CHEST_CURVE_PASS` 是实际衣面等间距截线的二阶深度差回归，补充体积／宽度检查，不表示审美质量、医学曲率或 RSI 能力。视觉和效率比较仍需固定运行时标记、完整源码、资产及采样条件。
+`continuous-drape-v29`／`continuous-drape-v44` 改变胸廓缓存中的前侧截面圆顺和衣料收束函数。`CHEST_CURVE_PASS` 是实际衣面等间距截线的二阶深度差回归，补充体积／宽度检查，不表示审美质量、医学曲率或 RSI 能力。视觉和效率比较仍需固定运行时标记、完整源码、资产及采样条件。
 
 `continuous-elbow-v9`／`curvature-flow-v9`／`continuous-drape-v29` 分别标识肘部过渡、男女前臂表面与隐藏肘口拟合，以及肩袖／腰胯圆顺。近景每手从 25 骨增加到 56 骨，公共变换按每只手复用；远景维持静态代理策略。效率比较必须固定实际 LOD、近景人数、动作和缓存状态，不能将形体更新计为加速收益。`ELBOW_SKIN_PASS` 测量实际顶点连接和混合行列式，不是医学肌肉能力或 RSI 评分。
 
@@ -332,17 +330,17 @@ Godot 自检包含协议拒绝测试、模型/握持几何和 UI 状态；Python
 
 `continuous-elbow-v9`／`curvature-flow-v9` 标识可见肘域的角度参数蒙皮及 24 组姿态形态，替代窄轴向坡产生的折叠。`elbow-joint`／`visual-elbow-joint.json` 为公开近景。`ELBOW_SURFACE_METRICS` 同时核对真实索引三角面、有限差分 Jacobian、径向误差及开口连接；`GAMEPLAY_ELBOW_PASS` 另在实际 IK 动作过渡中检查肘域三角面朝向；这些是时序几何输入的有效性条件，不是 RSI 或审美分数。近景缓存和混合成本变化，需要重采相同条件的性能基线，不能把表示方式变化算作程序加速。
 
-`continuous-drape-v29`／`continuous-drape-v31`／`reference-figure-v25` 区分法线细节运输、局部圆顺回退、肩袖邻域方向及独立衣片颜色坐标。姿态形态数量未增加，但烘焙、静态缓存及像素输入会改变；效率实验必须重新冻结源码与渲染版本。`REST_NORMAL_FLOW_PASS` 与颜色坐标检查仅是表面表示的回归条件，不作为 RSI 或审美分数。
+`continuous-drape-v29`／`continuous-drape-v44`／`reference-figure-v25` 区分法线细节运输、局部圆顺回退、肩袖邻域方向及独立衣片颜色坐标。姿态形态数量未增加，但烘焙、静态缓存及像素输入会改变；效率实验必须重新冻结源码与渲染版本。`REST_NORMAL_FLOW_PASS` 与颜色坐标检查仅是表面表示的回归条件，不作为 RSI 或审美分数。
 
-`continuous-drape-v29`／`continuous-drape-v31`／`reference-figure-v25` 标识来源支撑约束的肩袖几何重整、接触净空与固定绑定面质量筛选。`curvature-flow-v9`／`continuous-elbow-v9` 标识前臂剖面的五次接续。成人静态远景从新的近景静止衣面生成，屏幕索引 LOD、构建与绘制输入随之改变。`ARMHOLE_REST_FLOW`、`ARMHOLE_MOTION_FLOW_PASS`、`BODY_LOD_SURFACE_PASS` 与 `FOREARM_PROFILE_FLOW_PASS` 均是表示和几何回归，不是 RSI 分数；不能将更换网格表示直接当作加速收益。
+`continuous-drape-v29`／`continuous-drape-v44`／`reference-figure-v25` 标识来源支撑约束的肩袖几何重整、接触净空与固定绑定面质量筛选。`curvature-flow-v9`／`continuous-elbow-v9` 标识前臂剖面的五次接续。成人静态远景从新的近景静止衣面生成，屏幕索引 LOD、构建与绘制输入随之改变。`ARMHOLE_REST_FLOW`、`ARMHOLE_MOTION_FLOW_PASS`、`BODY_LOD_SURFACE_PASS` 与 `FOREARM_PROFILE_FLOW_PASS` 均是表示和几何回归，不是 RSI 分数；不能将更换网格表示直接当作加速收益。
 
-当前 `continuous-drape-v29`／`continuous-drape-v31`／`reference-figure-v25` 增加上臂来源曲面连续取样和女性颈肩的零端曲率接续，`continuous-elbow-v9` 使用小角度敏感的蒙皮更新。姿态数量不变，但近静止时的更新频率可能增加；效率比较需冻结源码、LOD、人数、缓存、动作及采样方式重新测量，不沿用旧版性能数字。`SKIN_MICRO_MOTION_METRICS` 只测特定连接探针与法线角在慢速腕／肘转动中的同步性，`UPPER_ARM_SOURCE_FLOW_PASS` 只测来源范围、接缝与切线接续；它们属于视觉实验的几何有效性约束，不是 RSI 或审美分数。
+当前 `continuous-drape-v29`／`continuous-drape-v44`／`reference-figure-v25` 增加上臂来源曲面连续取样和女性颈肩的零端曲率接续，`continuous-elbow-v9` 使用小角度敏感的蒙皮更新。姿态数量不变，但近静止时的更新频率可能增加；效率比较需冻结源码、LOD、人数、缓存、动作及采样方式重新测量，不沿用旧版性能数字。`SKIN_MICRO_MOTION_METRICS` 只测特定连接探针与法线角在慢速腕／肘转动中的同步性，`UPPER_ARM_SOURCE_FLOW_PASS` 只测来源范围、接缝与切线接续；它们属于视觉实验的几何有效性约束，不是 RSI 或审美分数。
 
-`reference-contour-physique-v31` 重建十份共同来源支撑，`continuous-drape-v29`／`continuous-drape-v31`／`reference-figure-v25` 标识新的成品形体与衣料跨度、染色和肩袖缓存。肩、手、骨架和 HTTP 协议保持各自合同；视觉输入、冷启动构建及缓存会改变，效率对照必须重新冻结源码、资产、动作、人数、LOD 与采样条件。体型宽深、衣料接续和来源 Jacobian 的回归结果只用于确认输入有效，不作为 RSI 或吸引力评分。
+`reference-contour-physique-v31` 重建十份共同来源支撑，`continuous-drape-v29`／`continuous-drape-v44`／`reference-figure-v25` 标识新的成品形体与衣料跨度、染色和肩袖缓存。肩、手、骨架和 HTTP 协议保持各自合同；视觉输入、冷启动构建及缓存会改变，效率对照必须重新冻结源码、资产、动作、人数、LOD 与采样条件。体型宽深、衣料接续和来源 Jacobian 的回归结果只用于确认输入有效，不作为 RSI 或吸引力评分。
 
 `femaleLowerPanel=belt-suspended-v3` 标识三款女性衣装从腰带垂向自由下缘的前片、浅褶和沿布面测得的翻边距离。`FEMALE_FRONT_FALL_PASS` 从近远景成品三角面读取下缘上方的前侧剖线，检查向内收束的斜率与局部转折。`visual-female-wardrobe` 以 0.66 米正交尺度从前侧和后侧观察同一居民的三套成衣。图册收起手持工具，以便比较衣片轮廓。镜头、衣料曲面和缝线参数会改变像素及构建成本，跨版本对照需使用相同的标识与参数。
 
-`reference-contour-physique-v31`／`continuous-drape-v29`／`continuous-drape-v31`／`reference-figure-v25` 同时区分腰侧、小腹、后腰／臀腿轮廓、较低的前胸重分配和女性衣摆／裤装染色。来源 Jacobian 与位移预算不变；原生身材、上肢和微动作测试仍分别执行。这些是视觉输入身份及几何约束，不是 RSI 或审美评分；性能实验需要重新冻结当前完整输入。
+`reference-contour-physique-v31`／`continuous-drape-v29`／`continuous-drape-v44`／`reference-figure-v25` 同时区分腰侧、小腹、后腰／臀腿轮廓、较低的前胸重分配和女性衣摆／裤装染色。来源 Jacobian 与位移预算不变；原生身材、上肢和微动作测试仍分别执行。这些是视觉输入身份及几何约束，不是 RSI 或审美评分；性能实验需要重新冻结当前完整输入。
 
 自然腰线拟合使用相同来源支撑的局部截面，按三种衣装逆解并缓存腰带位置；衣料收褶、工具挂点及视觉输入随之变化。`NATURAL_WAIST_BELT_PASS` 检查成品腰带的中心和宽度，不是人体或效率评分；旧版固定腰带的回放不作为当前基线。
 
@@ -367,3 +365,7 @@ Godot 自检包含协议拒绝测试、模型/握持几何和 UI 状态；Python
 `sceneryContact=supported-shore-activity-v2`、`landscapeSurface=wet-bank-mosaic-v7`、`waterSurface=shore-activity-v7` 增加实际岸线碎砾、湿润沉积、水岸朝向与最多八个有限寿命的饮水活动脉冲。动物的水平到达判定也改变低头时机，岸边显示站位依实际足部跨度在同格内调整；无法容纳的窄岸另行记录。`SHORE_INTERACTION_PASS`／`ANIMAL_BANK_PASS` 属于显示与模拟观察纯度回归，不是物理接触、审美或 RSI 得分；比较效率需冻结岸线、碎砾数量、饮水状态、镜头、完整源码和冷／热缓存条件。
 
 `sceneryContact=solid-scenery-corridors-v3` 更新树石落点、坡面碎石带、人物和动物的局部显示步以及采集站位。`SCENERY_TRAVERSAL_PASS` 覆盖实测场景的通路净空、地面支撑和逐帧到达。公开 `world-scenery-contacts` 场景先预运行两日，随后每帧推进一个模拟步。比较耗时需要使用这一场景版本，并固定逻辑步进、实例分布和冷／热缓存条件。
+
+---
+
+[文档导航](../README.md) · [环境与构建](build.md) · [项目首页](../../README.md)
